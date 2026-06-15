@@ -4,8 +4,11 @@ const router = express.Router();
 
 const {
   obtenerTickets,
+  obtenerTicketPorId,
   crearTicket
 } = require("../controllers/tickets.controller");
+
+router.get("/:id", obtenerTicketPorId);
 
 router.get("/", obtenerTickets);
 
