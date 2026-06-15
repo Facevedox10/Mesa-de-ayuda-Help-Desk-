@@ -86,8 +86,43 @@ const obtenerTicketPorId = async (req, res) => {
 
 };
 
+const actualizarEstadoTicket = async (req, res) => {
+
+  try {
+
+    const { id } = req.params;
+    const { estado } = req.body;
+
+    const [resultado] = await pool.query(
+      "UPDATE tickets SET estado = ? WHERE id = ?",
+      [estado, id]
+    );
+
+    if (resultado.affectedRows === 0) {
+      return res.status(404).json({
+        mensaje: "Ticket no encontrado"
+      });
+    }
+
+    res.json({
+      mensaje: "Estado actualizado correctamente"
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    res.status(500).json({
+      mensaje: "Error al actualizar ticket"
+    });
+
+  }
+
+};
+
 module.exports = {
   obtenerTickets,
   obtenerTicketPorId,
-  crearTicket
+  crearTicket,
+  actualizarEstadoTicket
 };
